@@ -1,0 +1,173 @@
+.navbar {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(255 255 255 / 85%);
+  border-bottom: 1px solid #e5e7eb;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar-contenedor {
+  max-width: 1320px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.navbar-logo {
+  color: #111827;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  text-decoration: none;
+}
+
+.navbar-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-enlaces a {
+  position: relative;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navbar-enlaces a:hover {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.navbar-enlaces a::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background: #2563eb;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.navbar-enlaces a:hover::after,
+.navbar-enlaces a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+}
+
+.navbar-toggle {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: transparent;
+  color: #334155;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Modo oscuro */
+.app.dark .navbar {
+  background: rgb(15 23 42 / 85%);
+  border-bottom-color: #334155;
+}
+
+.app.dark .navbar-logo {
+  color: #f8fafc;
+}
+
+.app.dark .navbar-enlaces a {
+  color: #cbd5e1;
+}
+
+.app.dark .navbar-enlaces a:hover {
+  color: #93c5fd;
+  background: rgb(59 130 246 / 12%);
+}
+
+.app.dark .navbar-enlaces a::after {
+  background: #93c5fd;
+}
+
+.app.dark .navbar-toggle {
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+/* Evita que la barra tape las secciones */
+#inicio,
+#alumnos {
+  scroll-margin-top: 100px;
+}
+
+/* Celulares */
+@media (max-width: 640px) {
+  .navbar-contenedor {
+    min-height: 68px;
+    padding: 14px 20px;
+  }
+
+  .navbar-logo {
+    font-size: 18px;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-enlaces {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+
+  .navbar-enlaces.abierto {
+    display: flex;
+  }
+}
+
+/* Sin cuadro de fondo al pasar el cursor */
+.navbar-enlaces a:hover,
+.app.dark .navbar-enlaces a:hover {
+  background: transparent;
+  color: #06b6d4;
+}
+
+/* Subrayado cyan */
+.navbar-enlaces a::after,
+.app.dark .navbar-enlaces a::after {
+  background: #06b6d4;
+}
+
+/* Respeta la preferencia de reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-enlaces a,
+  .navbar-enlaces a::after {
+    transition: none;
+  }
+}

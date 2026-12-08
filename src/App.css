@@ -481,3 +481,80 @@
     transition: none;
   }
 }
+
+/* Búsqueda y filtros de alumnos */
+.alumnos-filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.alumnos-filtros label {
+  display: grid;
+  gap: 6px;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.alumnos-filtros input,
+.alumnos-filtros select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background-color: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+}
+
+.alumnos-filtros button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.alumnos-filtros button:hover {
+  background: #1d4ed8;
+}
+
+.alumnos-panel [role="status"] {
+  margin: 0 0 16px;
+  color: var(--texto-secundario);
+  font-weight: 600;
+}
+
+.alumnos-vacio {
+  padding: 24px;
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .alumnos-filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .alumnos-filtros label:first-child,
+  .alumnos-filtros button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .alumnos-filtros {
+    grid-template-columns: 1fr;
+  }
+}

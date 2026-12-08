@@ -699,6 +699,7 @@ function App() {
         {alumnosVisibles.map((alumno) => (
           <TarjetaAlumno
             key={alumno.id}
+            matricula={alumno.matricula}
             nombre={alumno.nombre}
             carrera={alumno.carrera}
             semestre={alumno.semestre}

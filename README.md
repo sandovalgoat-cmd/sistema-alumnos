@@ -13,4 +13,4 @@ App en React con TypeScript para consultar alumnos con búsqueda por nombre o ma
 
 ## Despliegue
 
-https://TU-ENLACE.vercel.app
+https://sistema-alumnos-xxxx.vercel.app

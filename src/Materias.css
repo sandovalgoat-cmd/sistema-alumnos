@@ -1,0 +1,124 @@
+.catalogo-materias {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  overflow: hidden;
+}
+
+.app.dark .catalogo-materias {
+  color-scheme: dark;
+}
+
+.catalogo-filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  padding: 24px;
+  background: var(--fondo);
+}
+
+.catalogo-filtros label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.catalogo-filtros :is(input, select),
+.catalogo-materias button {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--tarjeta);
+  color: var(--texto);
+  font: inherit;
+}
+
+.catalogo-filtros :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+
+.catalogo-resultados,
+.catalogo-paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-secundario);
+  font-size: .875rem;
+}
+
+.catalogo-resultados p {
+  margin: 0;
+}
+
+.catalogo-materias table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.catalogo-materias :is(th, td) {
+  padding: 14px 16px;
+  border-top: 1px solid var(--borde);
+  overflow-wrap: anywhere;
+}
+
+.catalogo-materias thead th {
+  background: var(--fondo);
+  color: var(--texto-secundario);
+  font-size: .875rem;
+}
+
+.catalogo-materias thead th:first-child { width: 48%; }
+.catalogo-materias thead th:last-child { width: 17%; }
+
+.catalogo-semestre {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--acento, #2563eb);
+  font-weight: 600;
+}
+
+.catalogo-materias button:enabled { cursor: pointer; }
+.catalogo-materias button:disabled { opacity: .55; }
+
+.catalogo-materias :is(input, select, button):focus-visible {
+  outline: 2px solid var(--acento, #2563eb);
+  outline-offset: 2px;
+}
+
+.catalogo-vacio {
+  margin: 0;
+  padding: 16px 24px 24px;
+  color: var(--texto-secundario);
+}
+
+@media (hover: hover) {
+  .catalogo-materias tbody tr:hover,
+  .catalogo-materias button:enabled:hover {
+    background: var(--fondo);
+  }
+}
+
+@media (max-width: 640px) {
+  .catalogo-filtros { grid-template-columns: 1fr; }
+  .catalogo-filtros,
+  .catalogo-resultados,
+  .catalogo-paginacion,
+  .catalogo-materias :is(th, td) {
+    padding: 12px 8px;
+  }
+  .catalogo-materias thead th:last-child { width: 21%; }
+}

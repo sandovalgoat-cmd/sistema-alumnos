@@ -35,6 +35,15 @@ export default function Navbar() {
           <a href="#alumnos" onClick={cerrarMenu}>
             Alumnos
           </a>
+
+          <a href="#carreras" onClick={cerrarMenu}>
+            Carreras
+          </a>
+
+          <a href="#materias" onClick={cerrarMenu}>
+            Materias
+          </a>
+
         </div>
       </nav>
     </header>
